@@ -10,16 +10,15 @@ jobs:
   build:
     strategy:
       fail-fast: false
+      # iOS/macOS are excluded: cloud_firestore 4.15.10 pins pre-Xcode-16 Firebase
+      # pods (BoringSSL-GRPC) that fail with "unsupported option '-G'" on macos-15/26
+      # runners. Re-add them after the Firebase SDK upgrade.
       matrix:
-        platform: [android, ios, macos, windows, linux]
-        
+        platform: [android, windows, linux]
+
         include:
           - platform: android
             os: ubuntu-latest
-          - platform: ios
-            os: macos-14
-          - platform: macos
-            os: macos-14
           - platform: windows
             os: windows-latest
           - platform: linux
