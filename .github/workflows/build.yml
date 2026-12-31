@@ -17,9 +17,9 @@ jobs:
           - platform: android
             os: ubuntu-latest
           - platform: ios
-            os: macos-latest
+            os: macos-14
           - platform: macos
-            os: macos-latest
+            os: macos-14
           - platform: windows
             os: windows-latest
           - platform: linux
