@@ -72,6 +72,8 @@ jobs:
           
       - name: 🖼️ Build Windows App
         if: matrix.platform == 'windows'
+        env:
+          CMAKE_POLICY_VERSION_MINIMUM: "3.5"
         run: flutter build windows --release
         
       - name: 🐧 Build Linux App
