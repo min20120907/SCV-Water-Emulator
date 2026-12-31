@@ -1,30 +1,38 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:scv_water_emu/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('TwinEngine scenarios', () {
+    test('morning_garden opens valve 2 at 4 L/min', () {
+      final engine = TwinEngine();
+      engine.setScenario('morning_garden');
+      expect(engine.s.valve2, isTrue);
+      expect(engine.s.flow, 4.0);
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('leak isolates inlet and raises an alert', () {
+      final engine = TwinEngine();
+      engine.setScenario('overnight_leak');
+      expect(engine.s.leak, isTrue);
+      expect(engine.s.valveIn, isFalse);
+      expect(engine.s.alert, contains('LEAK'));
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('low tank level starts auto refill', () {
+      final engine = TwinEngine();
+      engine.setScenario('tank_low_refill');
+      expect(engine.s.autoRefill, isTrue);
+      expect(engine.s.valveIn, isTrue);
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('step advances the clock and accumulates usage', () {
+      final engine = TwinEngine();
+      engine.setScenario('afternoon_cooking');
+      final before = engine.s.time;
+      engine.step(60);
+      expect(engine.s.time, isNot(before));
+      expect(engine.s.cumulative, greaterThan(0));
+    });
   });
 }
