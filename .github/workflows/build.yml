@@ -28,7 +28,7 @@ jobs:
     
     steps:
       - name: ⬇️ Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 🐧 Install Linux build dependencies
         if: matrix.platform == 'linux'
@@ -38,7 +38,7 @@ jobs:
 
       - name: ☕ Set up JDK 17
         if: matrix.platform == 'android'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -82,7 +82,7 @@ jobs:
       # --- ARTIFACT UPLOAD (CORRECTED) ---
 
       - name: ⬆️ Upload ${{ matrix.platform }} Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.platform }}-build
           # CORRECTED: This line is a simple key:value pair
